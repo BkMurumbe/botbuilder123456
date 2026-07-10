@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatbotLink</title>
+    <script>
+      (function () {
+        if (window.location.pathname.indexOf('/bot/') === 0) {
+          document.documentElement.classList.add('public-bot-static-splash-path');
+        } else {
+          document.documentElement.classList.add('app-static-splash-path');
+        }
+      })();
+    </script>
+    <style>
+      html.app-static-splash-path .static-splash-bg {
+        display: block !important;
+      }
+      html.app-static-splash-path .static-splash-container {
+        background: #f5f5f7 !important;
+      }
+      html.app-static-splash-path .static-splash-logo-container {
+        display: block !important;
+      }
+      html.app-static-splash-path .static-splash-public-loader {
+        display: none !important;
+      }
+      html.app-static-splash-path .static-splash-loader-bar {
+        width: 140px !important;
+        height: 4px !important;
+        background: rgba(0, 0, 0, 0.06) !important;
+      }
+      html.app-static-splash-path .static-splash-loader-progress {
+        background: #0071e3 !important;
+        animation-duration: 1.5s !important;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-Cg5-2-BZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-jpDsebLB.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-DUQBY-tU.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-BoplQ2gT.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-CBKQvO3-.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-qyQ4OSxL.css">
+  </head>
+  <body>
+    <div id="root">
+      <!-- Static Splash Screen shown before React loads -->
+      <div class="static-splash-container" id="static-splash-container">
+        <div class="static-splash-bg">
+          <div class="static-splash-blob static-splash-blob-1"></div>
+          <div class="static-splash-blob static-splash-blob-2"></div>
+        </div>
+        <div class="static-splash-content">
+          <div class="static-splash-logo-container" id="static-splash-logo-container"></div>
+          <div class="static-splash-public-loader" aria-label="Loading public bot">
+            <div class="static-splash-progress-number" id="static-splash-progress-number">0%</div>
+          </div>
+          <div class="static-splash-loader-bar">
+            <div class="static-splash-loader-progress"></div>
+          </div>
+        </div>
+      </div>
+      <style>
+        .static-splash-container {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background: #f5f5f7;
+          z-index: 99999;
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+          overflow: hidden;
+        }
+        .static-splash-bg {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          z-index: 1;
+          display: none;
+        }
+        .static-splash-blob {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(80px);
+          opacity: 0.45;
+          will-change: transform;
+        }
+        .static-splash-blob-1 {
+          width: 320px;
+          height: 320px;
+          background: linear-gradient(135deg, #c7d2fe, #a5b4fc, #818cf8);
+          top: -10%;
+          left: -10%;
+          animation: staticFloat1 8s ease-in-out infinite;
+        }
+        .static-splash-blob-2 {
+          width: 300px;
+          height: 300px;
+          background: linear-gradient(135deg, #fbcfe8, #f9a8d4, #f472b6);
+          bottom: -10%;
+          right: -10%;
+          animation: staticFloat2 9s ease-in-out infinite;
+        }
+        @keyframes staticFloat1 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(30px, 30px) scale(1.1); }
+        }
+        @keyframes staticFloat2 {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(-30px, -30px) scale(1.1); }
+        }
+        .static-splash-content {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .static-splash-logo-container {
+          margin-bottom: 24px;
+          animation: staticPulse 2.5s ease-in-out infinite;
+          display: none;
+        }
+        .static-splash-public-loader {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 18px;
+        }
+        .static-splash-progress-number {
+          font-size: 30px;
+          font-weight: 800;
+          line-height: 1;
+          letter-spacing: -0.06em;
+          color: #111827;
+          min-width: 74px;
+          text-align: center;
+          font-variant-numeric: tabular-nums;
+        }
+        .static-splash-logo {
+          height: 56px;
+          width: auto;
+        }
+        @keyframes staticPulse {
+          0%, 100% { transform: scale(1); opacity: 0.95; }
+          50% { transform: scale(1.03); opacity: 1; }
+        }
+        .static-splash-loader-bar {
+          width: 184px;
+          height: 3px;
+          background: rgba(15, 23, 42, 0.08);
+          border-radius: 99px;
+          overflow: hidden;
+          position: relative;
+        }
+        .static-splash-loader-progress {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 35%;
+          background: #0f172a;
+          border-radius: 99px;
+          animation: staticLoading 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes staticLoading {
+          0% { left: -40%; width: 35%; }
+          50% { width: 50%; }
+          100% { left: 110%; width: 35%; }
+        }
+      </style>
+    </div>
+    <script>
+      (function () {
+        var splashContainer = document.getElementById('static-splash-container');
+        if (!splashContainer) return;
+
+        var logoContainer = document.getElementById('static-splash-logo-container');
+        var isPublicBotPath = window.location.pathname.indexOf('/bot/') === 0;
+
+        if (!isPublicBotPath && logoContainer) {
+          logoContainer.innerHTML = '<img class="static-splash-logo" src="/ChatbotLinkapplogo.svg" alt="ChatbotLink Logo" />';
+        }
+
+        if (!isPublicBotPath) return;
+
+        splashContainer.classList.add('public-bot-static-splash');
+
+        var progressNode = document.getElementById('static-splash-progress-number');
+        if (!progressNode) return;
+
+        var progress = 0;
+        var timer = window.setInterval(function () {
+          progress = Math.min(progress + (progress < 72 ? 4 : progress < 90 ? 2 : 1), 99);
+          progressNode.textContent = progress + '%';
+
+          if (progress >= 99) {
+            window.clearInterval(timer);
+          }
+        }, 45);
+      })();
+    </script>
+  </body>
+</html>
